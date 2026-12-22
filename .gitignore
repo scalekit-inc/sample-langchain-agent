@@ -54,3 +54,8 @@ coverage.xml
 *.cover
 .hypothesis/
 .pytest_cache/
+
+# Local coding-agent files
+.agents/
+.claude/
+skills-lock.json

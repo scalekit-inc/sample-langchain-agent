@@ -1138,7 +1138,7 @@ requires-dist = [
     { name = "langchain-community", specifier = ">=0.3,<0.4" },
     { name = "langchain-core", specifier = ">=0.3,<1" },
     { name = "langchain-openai", specifier = ">=0.3,<1" },
-    { name = "python-dotenv", specifier = ">=1.0.0" },
+    { name = "python-dotenv", specifier = ">=1.0.0,<2" },
     { name = "scalekit-sdk-python", specifier = ">=2.26.0,<3" },
 ]
 

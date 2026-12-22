@@ -1,94 +1,74 @@
-# LangChain Tool Calling Agent
+# LangChain Gmail agent with Scalekit
 
-A conversational LangChain agent powered by GPT-4o with Scalekit integration that demonstrates tool calling capabilities.
-This project serves as a foundation for building LangChain agents with real API integrations.
+Let a LangChain agent read and send from each user's Gmail without writing OAuth code, using Scalekit AgentKit.
 
-## Features
+<!-- visual: terminal recording of first success: the Gmail authorization link, then "You: fetch my first unread email" and the agent's reply with sender and subject -->
 
-- 🤖 **GPT-4o Agent**: Uses OpenAI's GPT-4o for intelligent conversations and tool selection
-- � **Scalekit Tools**: Integrated tools for various services (Gmail, etc.)
-- �💬 **Interactive Chat**: Command-line interface for natural conversations
-- 🔗 **OAuth Authorization**: Secure authorization flow for connected services
+[Run it with your agent](#run-it-with-your-agent) · [Run it yourself](#run-it-yourself) · [What's out of scope](#whats-out-of-scope) · [Next steps](#next-steps)
 
-## Prerequisites
+## Run it with your agent
 
-⚠️ **Required**: You need both OpenAI and Scalekit credentials.
+Paste this into Claude Code, Cursor, Codex or any coding agent:
 
-1. **OpenAI API Key**: Get from [OpenAI Platform](https://platform.openai.com/api-keys)
-2. **Scalekit Credentials**: Get from your Scalekit dashboard
-3. Ensure you have sufficient credits in your OpenAI account
+```text
+Clone https://github.com/scalekit-inc/sample-langchain-agent and follow its AGENTS.md
+to set it up and run it. Stop and ask me when you need my OpenAI and Scalekit keys,
+and when I need to authorize Gmail in the browser.
+```
 
-## Installation
+Prefer to do it by hand? See [Run it yourself](#run-it-yourself).
 
-1. Clone or download this project
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. Set up your environment variables:
-   ```bash
+## Run it yourself
+
+You need Python 3.11+, [uv](https://docs.astral.sh/uv/) (or pip), an [OpenAI API key](https://platform.openai.com/api-keys) and a [Scalekit account](https://app.scalekit.com).
+
+1. In the Scalekit dashboard, create a Gmail connection named `gmail` under **AgentKit** > **Connections**.
+
+   ![Create a connection in the Scalekit dashboard](https://github.com/user-attachments/assets/98f7bbad-08a2-4a42-a9f8-c6301cfb72a1)
+
+2. Clone the repo and add your keys:
+
+   ```sh
+   git clone https://github.com/scalekit-inc/sample-langchain-agent.git
+   cd sample-langchain-agent
    cp .env.example .env
-   # Edit .env and add your credentials
    ```
 
-## Configuration
+   Fill in each value in `.env`. Its comments say where to find them: the Scalekit values are under **Developers** > **Settings** > **API Credentials**.
 
-Create a `.env` file with the following variables:
+3. Install and run:
 
-```bash
-# OpenAI Configuration
-OPENAI_API_KEY=your_openai_api_key_here
-
-# Scalekit Configuration From dashboard
-SCALEKIT_CLIENT_ID=your_scalekit_client_id
-SCALEKIT_CLIENT_SECRET=your_scalekit_client_secret
-SCALEKIT_ENVIRONMENT_URL=your_scalekit_environment_url
-```
-get these from your Scalekit dashboard at [app.scalekit.com](https://app.scalekit.com) 
-Developers-> Settings -> API Credentials
-
-## Usage
-
-1. Run the agent:
-   ```bash
-   python main.py
+   ```sh
+   uv sync --frozen
+   uv run main.py
    ```
 
-2. Click on the authorisation link for each provider
-<img 
-  src="https://github.com/user-attachments/assets/7dc55e87-a5c1-41e0-bb01-6803cb1ce391" 
-  alt="image" 
-  style="max-width: 100%; height: auto;"
-/>
-<br/>
+   With pip instead: `python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt && python main.py`.
 
-3. Start chatting with the agent
+4. Open the authorization link the agent prints, approve Gmail access, and press Enter.
 
-### Example Usage
+   <img src="https://github.com/user-attachments/assets/7dc55e87-a5c1-41e0-bb01-6803cb1ce391" alt="The agent prints a Gmail authorization link" style="max-width: 100%; height: auto;" />
 
-```
-You: Hello!
-Agent: Hi! I can help you with various tasks using connected services.
+5. Ask for an email:
 
-You: fetch my first unread email
-```
+   ```text
+   You: fetch my first unread email
+   ```
 
+   The agent calls Gmail as you and replies with the email's sender and subject.
 
+To try other apps, create their connections in the dashboard and add their names to `connection_names` in `main.py`. To act as a different user, change `user_name`.
 
-## Configuration Options
+## What's out of scope
 
-In `main.py`, you can customize:
+This sample runs one hard-coded user in a terminal. It does not show a web app, mapping your own app's users to Scalekit identifiers, checking whether a user already connected before showing the link, or deploying the agent.
 
-```python
-user_name = "user-1234"  # Change to your desired identifier
-connection_names = ["gmail"]  # Add more connection names as needed
-```
-## Extending the Agent
+## Next steps
 
-To add more services:
-1. Add your connection name to `connection_names` array
-2. Ensure the connection is configured in your Scalekit dashboard [app.scalekit.com](https://app.scalekit.com)
- Agent Actions -> Connections -> Create Connection
-3. The agent will automatically include tools for the new service
+- [LangChain guide in the Scalekit docs](https://docs.scalekit.com/agentkit/examples/langchain/)
+- [AgentKit quickstart](https://docs.scalekit.com/agentkit/quickstart/)
+- [Scalekit docs for LLMs (llms.txt)](https://docs.scalekit.com/llms.txt)
 
-![Create A conenction](https://github.com/user-attachments/assets/98f7bbad-08a2-4a42-a9f8-c6301cfb72a1)
+## License
+
+[MIT](LICENSE)
